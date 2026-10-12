@@ -1,0 +1,23 @@
+# Secrets and local configuration
+.env
+.env.*
+
+# Git metadata
+.git
+.gitignore
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local outputs: results will be mounted at runtime
+data/results/
+
+# Files not needed inside the runtime image
+docs/
+findings/
+technical_report.md
+README.md
