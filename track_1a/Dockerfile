@@ -5,8 +5,8 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-COPY src/run_experiments.py /app/src/run_experiments.py
+COPY src/ /app/src/
 
-RUN mkdir -p /app/data/results
+RUN mkdir -p /app/outputs
 
-ENTRYPOINT ["python", "/app/src/run_experiments.py"]
+ENTRYPOINT ["python"]
