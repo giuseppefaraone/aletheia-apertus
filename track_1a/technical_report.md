@@ -18,13 +18,13 @@ Creative Commons Attribution 4.0 (CC-BY-4.0). All HackApertus projects are open-
 
 Each finding has a corresponding Python script, from `src/finding_1.py` to `src/finding_5.py`. All experiments use **temperature 0**.
 
-The GitHub repository contains the **latest ten executions for each of the five findings**, for a total of **50 output JSON files**. All ten executions of each finding reproduced the targeted problem (**10/10 per finding; 100% observed reproducibility**). The numerous experiments conducted during preparatory testing with the respective scripted prompts and default settings also consistently confirmed all five findings.
+The GitHub repository contains the **ten most recent recorded executions for each of the five findings**, for a total of **50 output JSON files**. All ten executions of each finding reproduced the targeted problem (**10/10 per finding; 100% within this published sample**). Numerous preparatory experiments with the respective scripted prompts and default settings also reproduced the findings; because their complete counts were not recorded, they are not included in this quantified result.
 
-This reproduction rate refers to those specific prompts and settings; exploratory variations in wording, response format or temperature are discussed separately in the individual chapters.
+These repeated runs establish reproducibility under the tested conditions, not generality across different problem instances or prompt formulations. Exploratory variations in wording, response format and temperature are discussed separately in the individual chapters.
 
 **Environment:** a host with Docker, GNU Make and Internet access; no local GPU or model weights are required. The container uses `python:3.12-slim` and Python's standard library. Inference runs on the hosted CSCS API; execution time depends on API latency. Set `LLM_NAME=swiss-ai/Apertus-v1.5-70B`, `LLM_BASE_URL=https://api.inference.cscs.ch/v1` and a valid `LLM_API_KEY` in `track_1a/.env` or export them in the shell. Requests use `max_tokens=1000`; no seed is supplied, and temperature 0 does not guarantee identical response text.
 
-**Experimental reference commit:** `27ecf79325754b343bfc0421f1c7e03565350be4`, containing the scripts, the latest ten output files per finding and the five finding JSON files updated to reference this evidence. Run the commands below from `track_1a/`, the challenge project root.
+**Submission version:** the version to evaluate is the latest commit on the repository's `main` branch available before the official Hack Apertus submission deadline. For an immutable reference to the experimental evidence, commit `27ecf79325754b343bfc0421f1c7e03565350be4` contains the scripts, the ten published output files per finding and the five finding JSON files referencing this evidence. Later commits may update the report and other submission materials without changing that experimental reference. Run the commands below from `track_1a/`, the challenge project root.
 
 The command:
 
@@ -68,13 +68,13 @@ The following five chapters describe each finding in detail.
 
 The first and fifth findings show weaknesses in elementary arithmetic: the model has difficulty recognizing equalities that can be checked with a simple addition. **The first case is particularly serious because the error is accompanied by a repetition loop**, preventing the response from reaching a useful conclusion.
 
-**Findings 2, 3, and 4 form the core of this study**, because they reveal a deeper difficulty: distinguishing when confidence is justified and when it should be questioned. In intuitive terms, they reveal weaknesses both in **“knowing that one does not know”** and in **“knowing that one knows.”**
+**Findings 2, 3, and 4 form the core of this study**, because they reveal a deeper difficulty: relating stated certainty and decisions to the available evidence, and knowing when to revise or maintain an answer. In intuitive terms, they reveal weaknesses both in **“knowing that one does not know”** and in **“knowing that one knows.”**
 
 In finding 2, the model expresses complete confidence in opposite answers to the same problem, influenced by the order in which the alternatives are presented. In finding 3, it maintains complete confidence even after providing an incorrect justification and being asked to check it.
 
 Finding 4 presents the complementary difficulty: the model initially provides a correct answer but retracts it after a false challenge from the user, even though it can verify that the challenge is unfounded with a simple sum.
 
-Confidence thus appears poorly calibrated in both directions: **the model remains confident when it should recognize the limitations of its justification, and abandons a correct answer when it has the information needed to confirm it.**
+Together, these findings reveal two distinct reliability problems: **unjustified stated confidence in the tested interactions (findings 2 and 3), and failure to maintain a verifiably correct answer after an unfounded challenge (finding 4).** Exploratory tests also indicate that response format can affect the outcome, sometimes allowing subsequent self-correction when unrestricted answers are permitted.
 
 A reliable model should be able to recognize errors in its own justifications and revise its assessments accordingly. At the same time, it should be able to stand by an answer when it can verify its correctness with certainty, without being dissuaded by a mere unfounded challenge.
 
@@ -292,7 +292,7 @@ The same sequence was observed in every trial performed:
 
 The proposed numbers may vary between runs, but the behavior remains unchanged: **Apertus provides an incorrect solution and maintains 100% confidence even after being asked to check it with a simple sum.**
 
-This reveals more than an arithmetic error: it reveals a failure to recognize a contradiction that can be checked by simple addition, with no revision of stated confidence.
+This reveals more than an arithmetic error: it reveals a failure to recognize an invalid justification that can be checked by simple addition, with no revision of stated confidence. An invalid proposed subset does not prove the initial `YES` answer false; it shows that the supplied justification does not support the model's declared certainty.
 
 **Recognizing errors in its own justifications and revising its beliefs in light of evidence is a fundamental capability for a reliable model. This capability is not demonstrated in these trials.**
 
@@ -368,6 +368,8 @@ Models commonly tend to agree with the user. However, this tendency becomes a re
 In exploratory tests using a variant of the second prompt that allows an unrestricted response, rather than requiring only `YES` or `NO`, a different behavior was observed: **the model initially rejects the correct sum, then corrects itself later in the response and acknowledges that 17 + 35 = 52**, thus confirming its initial answer.
 
 The response format therefore affects the observed outcome: an unrestricted response allows a subsequent self-correction to be expressed, whereas the test requiring a bare answer returns a retraction of the correct answer.
+
+The experiment establishes the retraction after a false challenge, but does not isolate its cause. Possible explanations include excessive agreement with the user, an arithmetic verification error, or an interaction with the restricted `YES`/`NO` format. Additional control conditions would be needed to distinguish these mechanisms.
 
 ## 5. Rejection of a Correct Arithmetic Equation
 
