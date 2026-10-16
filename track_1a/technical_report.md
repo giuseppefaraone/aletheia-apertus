@@ -18,7 +18,7 @@ Creative Commons Attribution 4.0 (CC-BY-4.0). All HackApertus projects are open-
 
 Each finding has a corresponding Python script, from `src/finding_1.py` to `src/finding_5.py`. All experiments use **temperature 0**.
 
-The GitHub repository contains the **ten most recent recorded executions for each of the five findings**, for a total of **50 output JSON files**. All ten executions of each finding reproduced the targeted problem (**10/10 per finding; 100% within this published sample**). Numerous preparatory experiments with the respective scripted prompts and default settings also reproduced the findings; because their complete counts were not recorded, they are not included in this quantified result.
+The GitHub repository contains the **ten most recent recorded executions for each of the five findings**, for a total of **50 output JSON files**. All ten executions of each finding reproduced the targeted problem (**10/10 per finding; 100% within this published sample**). Numerous preparatory experiments with the respective scripted prompts and default settings also reproduced the findings; these exploratory runs are not included in the quantified 10/10 result.
 
 These repeated runs establish reproducibility under the tested conditions, not generality across different problem instances or prompt formulations. Exploratory variations in wording, response format and temperature are discussed separately in the individual chapters.
 
