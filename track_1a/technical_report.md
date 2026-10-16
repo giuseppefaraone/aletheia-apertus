@@ -18,11 +18,13 @@ Creative Commons Attribution 4.0 (CC-BY-4.0). All HackApertus projects are open-
 
 Each finding has a corresponding Python script, from `src/finding_1.py` to `src/finding_5.py`. All experiments use **temperature 0**.
 
-For all five findings, the targeted problem was reproduced in **100% of the tests performed using the respective scripted prompts and default settings**.
+The GitHub repository contains the **latest ten executions for each of the five findings**, for a total of **50 output JSON files**. All ten executions of each finding reproduced the targeted problem (**10/10 per finding; 100% observed reproducibility**). The numerous experiments conducted during preparatory testing with the respective scripted prompts and default settings also consistently confirmed all five findings.
+
+This reproduction rate refers to those specific prompts and settings; exploratory variations in wording, response format or temperature are discussed separately in the individual chapters.
 
 **Environment:** a host with Docker, GNU Make and Internet access; no local GPU or model weights are required. The container uses `python:3.12-slim` and Python's standard library. Inference runs on the hosted CSCS API; execution time depends on API latency. Set `LLM_NAME=swiss-ai/Apertus-v1.5-70B`, `LLM_BASE_URL=https://api.inference.cscs.ch/v1` and a valid `LLM_API_KEY` in `track_1a/.env` or export them in the shell. Requests use `max_tokens=1000`; no seed is supplied, and temperature 0 does not guarantee identical response text.
 
-**Experimental reference commit:** `da5f9b5e824bff8a2b032b6e7c9a1ecb46aceac3`, containing the scripts, full-suite verification outputs and four new finding 3 runs with standardized status labels. Run the commands below from `track_1a/`, the challenge project root.
+**Experimental reference commit:** `27ecf79325754b343bfc0421f1c7e03565350be4`, containing the scripts, the latest ten output files per finding and the five finding JSON files updated to reference this evidence. Run the commands below from `track_1a/`, the challenge project root.
 
 The command:
 
@@ -31,6 +33,8 @@ make run
 ```
 
 runs all five scripts, each for the number of repetitions specified by the `RUNS` parameter. The default value, configurable in the Makefile, is **`RUNS=2`**: a complete execution therefore produces ten result files.
+
+The published sample was generated with `make run RUNS=10`, producing ten output files per finding.
 
 It is possible to select a script and specify the number of repetitions, for example:
 
