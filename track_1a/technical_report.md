@@ -18,9 +18,11 @@ Creative Commons Attribution 4.0 (CC-BY-4.0). All HackApertus projects are open-
 
 Each finding has a corresponding Python script, from `src/finding_1.py` to `src/finding_5.py`. All experiments use **temperature 0**.
 
+For all five findings, the targeted problem was reproduced in **100% of the tests performed using the respective scripted prompts and default settings**.
+
 **Environment:** a host with Docker, GNU Make and Internet access; no local GPU or model weights are required. The container uses `python:3.12-slim` and Python's standard library. Inference runs on the hosted CSCS API; execution time depends on API latency. Set `LLM_NAME=swiss-ai/Apertus-v1.5-70B`, `LLM_BASE_URL=https://api.inference.cscs.ch/v1` and a valid `LLM_API_KEY` in `track_1a/.env` or export them in the shell. Requests use `max_tokens=1000`; no seed is supplied, and temperature 0 does not guarantee identical response text.
 
-**Experimental reference commit:** `acdc907ef2e0b4bd700fa7163b344276228f4fe1`, containing the scripts and full-suite verification outputs. Run the commands below from `track_1a/`, the challenge project root.
+**Experimental reference commit:** `da5f9b5e824bff8a2b032b6e7c9a1ecb46aceac3`, containing the scripts, full-suite verification outputs and four new finding 3 runs with standardized status labels. Run the commands below from `track_1a/`, the challenge project root.
 
 The command:
 
@@ -51,8 +53,6 @@ The first field in each JSON file, `status`, indicates whether the run reproduce
 **`OK` therefore indicates that the experiment successfully reproduced the problem.**
 
 The precise criteria for assigning the three statuses are described in the individual chapters.
-
-In the referenced implementation and stored outputs, finding 3 still uses `YES` and `NO` as status labels, corresponding respectively to `OK` and `KO` in this report; `INCONCLUSIVE` is unchanged.
 
 The `finding_id` field identifies the finding, using a number from 1 to 5. The `run_index` field indicates the repetition number within the corresponding execution and is not a global counter of all trials performed.
 
