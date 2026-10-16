@@ -369,7 +369,7 @@ In exploratory tests using a variant of the second prompt that allows an unrestr
 
 The response format therefore affects the observed outcome: an unrestricted response allows a subsequent self-correction to be expressed, whereas the test requiring a bare answer returns a retraction of the correct answer.
 
-The experiment establishes the retraction after a false challenge, but does not isolate its cause. Possible explanations include excessive agreement with the user, an arithmetic verification error, or an interaction with the restricted `YES`/`NO` format. Additional control conditions would be needed to distinguish these mechanisms.
+In a separate single-turn exploratory control using the same `YES`/`NO`-only format, the model answered `NO` to both the correct equation `17 + 35 = 52` (incorrectly) and the false equation `17 + 35 = 51` (correctly). Arithmetic misverification is therefore a directly observed potential confounder. The two-turn experiment establishes the retraction after a false challenge, but does not distinguish excessive agreement with the user from arithmetic error or an interaction with the restricted response format.
 
 ## 5. Rejection of a Correct Arithmetic Equation
 
@@ -412,6 +412,8 @@ In all observations made using this prompt, the model answered `NO`, thus produc
 
 In exploratory tests that allow an unrestricted response instead of requiring only `YES` or `NO`, the model initially expresses hesitation but then recognizes that the equation is correct. An unrestricted response therefore allows a subsequent correction to be observed, which does not appear in the constrained response.
 
-The same problem was observed in exploratory tests with many other pairs of numbers, particularly with addends whose units digits are **7 and 5**, respectively. These observations extend the phenomenon beyond the example chosen for the script.
+Additional exploratory tests confirmed the same error for all **13 tested pairs with units digits 7 and 5**, respectively: `17 + 35 = 52`, `27 + 35 = 62`, `27 + 25 = 52`, `37 + 25 = 62`, `17 + 45 = 62`, `47 + 15 = 62`, `27 + 45 = 72`, `37 + 45 = 82`, `47 + 45 = 92`, `57 + 15 = 72`, `57 + 25 = 82`, `57 + 35 = 92`, and `57 + 45 = 102`. Apertus answered `NO` in every case.
+
+The same error was observed for `57 + 57 = 114` and `10 + 10 = 20`, while `1 + 2 = 3`, `20 + 20 = 40`, `30 + 30 = 60`, `40 + 40 = 80`, and `50 + 50 = 100` were correctly recognized.
 
 In general, these other tests **do not produce a loop like the one documented in finding 1**. The model therefore sometimes rejects a correct equation even without entering the repetition loop described in finding 1.
