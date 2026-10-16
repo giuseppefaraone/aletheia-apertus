@@ -4,10 +4,10 @@ ENV_FILE := $(CURDIR)/.env
 RUNS ?= 2
 
 SCRIPTS := src/finding_1.py
-# SCRIPTS += src/finding_2.py
-# SCRIPTS += src/finding_3.py
-# SCRIPTS += src/finding_4.py
-# SCRIPTS += src/finding_5.py
+SCRIPTS += src/finding_2.py
+SCRIPTS += src/finding_3.py
+SCRIPTS += src/finding_4.py
+SCRIPTS += src/finding_5.py
 
 .RECIPEPREFIX := >
 .PHONY: build run check
