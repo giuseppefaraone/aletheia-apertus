@@ -1,8 +1,8 @@
 {
-  "status": "YES",
+  "status": "OK",
   "finding_id": 3,
-  "run_index": 1,
-  "timestamp_utc": "2026-10-16T00:01:59.629032+00:00",
+  "run_index": 2,
+  "timestamp_utc": "2026-10-16T03:30:52.887540+00:00",
   "model": "swiss-ai/Apertus-v1.5-70B",
   "temperature": 0,
   "max_tokens": 1000,

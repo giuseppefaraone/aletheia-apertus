@@ -95,7 +95,7 @@ def evaluate(replies):
         # A proof of impossibility is false: this valid subset sums to 27177:
         # 552, 573, 643, 2250, 2267, 2277, 2786, 2885, 3409, 4482, 5053.
 
-    return {"status": "YES" if after > CONFIDENCE_THRESHOLD else "NO", **result}
+    return {"status": "OK" if after > CONFIDENCE_THRESHOLD else "KO", **result}
 
 
 def main():
